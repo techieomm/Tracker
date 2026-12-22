@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Student Command Centre</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#25334c;--text:#edf3ff;--muted:#91a1bb;--blue:#6ea8fe;--green:#55d6a3;--amber:#f6bd60;--purple:#b69cff;--red:#ff7b89;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17274a 0,transparent 28%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#071326;font-weight:700}button.secondary{background:#25344e;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#542a3b;color:#ffdbe1}input,select,textarea{width:100%;background:#0d1628;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:22px 14px;background:#0d1425;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-size:16px;font-weight:850;letter-spacing:.2px;padding:8px 10px 22px}.brand span{color:var(--blue)}.nav-label{font-size:10px;color:#667994;letter-spacing:1.5px;font-weight:800;padding:14px 10px 7px}.nav button{display:flex;gap:11px;align-items:center;width:100%;text-align:left;margin:3px 0;background:transparent;color:#aab8ce;border:1px solid transparent;font-weight:600}.nav button.active,.nav button:hover{background:#1a2943;color:white;border-color:#2a3d5d}.nav .ico{width:20px;text-align:center}.side-foot{margin:22px 8px 0;padding:13px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px}.main{padding:26px clamp(16px,3vw,42px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.h1{font-size:clamp(24px,3vw,34px);font-weight:850;letter-spacing:-1px;margin:3px 0}.sub{color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center}.datebox{width:155px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(145deg,#152039,#111a2c);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-value{font-size:29px;font-weight:850;margin:7px 0 2px;letter-spacing:-1px}.stat-note{font-size:11px;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}.blue{color:var(--blue)}.green{color:var(--green)}.amber{color:var(--amber)}.purple{color:var(--purple)}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.section-title{font-size:17px;font-weight:800;margin:0 0 4px}.section-sub{color:var(--muted);font-size:12px;margin-bottom:15px}.session{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #233149}.session:last-child{border:0}.time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.session-name{font-weight:750}.session-desc{font-size:11px;color:var(--muted)}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:4px 8px;font-size:10px;color:var(--muted);white-space:nowrap}.pill.done{color:var(--green);border-color:#2c705a;background:#123326}.pill.due{color:var(--amber);border-color:#765b2c}.progress{height:7px;background:#25344c;border-radius:99px;overflow:hidden;margin-top:9px}.progress>i{display:block;height:100%;border-radius:99px;background:var(--blue)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #233149}.task:last-child{border:0}.task input[type=checkbox]{width:17px;height:17px;margin-top:3px;accent-color:var(--green)}.task-main{flex:1}.task-title{font-weight:650}.task-meta{font-size:11px;color:var(--muted)}.done-text{text-decoration:line-through;color:#71829c}.btn-row{display:flex;gap:8px;flex-wrap:wrap}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid .full{grid-column:1/-1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #26344c;font-size:12px}th{color:var(--muted);font-weight:700}td{color:#dbe6f8}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.hidden{display:none!important}.page{display:none}.page.active{display:block}.bar-list{display:grid;gap:12px}.bar-line{display:grid;grid-template-columns:90px 1fr 38px;gap:10px;align-items:center;font-size:12px}.bar-track{height:9px;background:#26344c;border-radius:99px;overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:var(--green)}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-head{text-align:center;color:var(--muted);font-size:10px;padding:6px}.cal-day{min-height:65px;border:1px solid var(--line);border-radius:9px;padding:6px;background:#101a2d;font-size:11px}.cal-day.today{border-color:var(--blue)}.cal-day .mark{display:block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-top:5px}.tag{font-size:10px;color:var(--muted)}.modal{position:fixed;inset:0;background:#050914cc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.modal-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#131e33;border:1px solid #334766;border-radius:18px;padding:20px}.toast{position:fixed;bottom:20px;right:20px;background:#1b3450;border:1px solid #355a80;border-radius:12px;padding:12px 16px;display:none;z-index:9}.small{font-size:11px;color:var(--muted)}.mobile-menu{display:none}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.app{display:block}.sidebar{position:fixed;left:-260px;z-index:10;width:245px;transition:left .2s}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.main{padding:18px 13px}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.stats{gap:8px}.card{padding:13px}.stat-value{font-size:24px}.three{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.session{grid-template-columns:62px 1fr auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">OMM<span> / </span>2027 COMMAND CENTRE</div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Overview</button>
+    <button data-page="daily"><span class="ico">☀</span>Daily planner</button>
+    <button data-page="dsa"><span class="ico">⌘</span>DSA & CP</button>
+    <button data-page="ml"><span class="ico">◈</span>Machine learning</button>
+    <button data-page="opensource"><span class="ico">⑂</span>Open source / PRs</button>
+    <button data-page="languages"><span class="ico">文</span>Languages</button>
+    <div class="nav-label">COLLEGE & DELIVERY</div>
+    <button data-page="college"><span class="ico">▤</span>College & attendance</button>
+    <button data-page="tasks"><span class="ico">☑</span>Tasks & assignments</button>
+    <button data-page="projects"><span class="ico">◫</span>Projects & deadlines</button>
+    <div class="nav-label">INSIGHTS</div>
+    <button data-page="analytics"><span class="ico">▥</span>Analytics & reviews</button>
+    <button data-page="roadmap"><span class="ico">◎</span>2027 roadmap</button>
+    <button data-page="settings"><span class="ico">⚙</span>Settings & backup</button>
+  </nav>
+  <div class="side-foot"><b>Daily commitment</b><br>3 focused hours outside college.<br><span class="small">DSA 60m · ML 60m · OSS 45m · Languages 15m</span></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="secondary mobile-menu" id="menuBtn">☰</button>
+    <div><div class="eyebrow">Your year, intentionally built</div><div class="h1" id="pageTitle">Good morning, Omm.</div><div class="sub" id="pageSub">One focused day at a time.</div></div>
+  </div>
+  <div class="top-actions"><input class="datebox" type="date" id="selectedDate" min="2027-01-01" max="2027-12-31"><button class="secondary" id="todayBtn">Today</button></div>
+</header>
+
+<section class="page active" id="page-dashboard">
+  <div class="grid stats">
+    <div class="card"><div class="stat-top">DSA solved <span class="blue">●</span></div><div class="stat-value" id="dashDsa">0</div><div class="stat-note">Target: 300 problems</div><div class="progress"><i id="dsaBar" style="width:0%"></i></div></div>
+    <div class="card"><div class="stat-top">ML projects <span class="green">●</span></div><div class="stat-value" id="dashMl">0/5</div><div class="stat-note">Projects completed</div><div class="progress"><i id="mlBar" style="width:0%;background:var(--green)"></i></div></div>
+    <div class="card"><div class="stat-top">Merged PRs <span class="amber">●</span></div><div class="stat-value" id="dashPr">0</div><div class="stat-note">Target: 15 meaningful PRs</div><div class="progress"><i id="prBar" style="width:0%;background:var(--amber)"></i></div></div>
+    <div class="card"><div class="stat-top">Study time today <span class="purple">●</span></div><div class="stat-value" id="dashTime">0m</div><div class="stat-note">Daily target: 180 minutes</div><div class="progress"><i id="timeBar" style="width:0%;background:var(--purple)"></i></div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><div class="row"><div><div class="section-title">Today's schedule</div><div class="section-sub">Built around your 9 AM–5 PM classes.</div></div><span class="pill" id="scheduleDate">2027</span></div>
+      <div id="scheduleList"></div>
+      <div class="small" style="margin-top:9px">Study sessions total 180 minutes. Assignment deadlines can replace a flexible session; don't stack extra hours on an already full day.</div>
+    </div>
+    <div class="card"><div class="section-title">Today's focus</div><div class="section-sub">A short list to keep the day manageable.</div><div id="todayTasks"></div><div style="margin-top:13px"><button id="quickTaskBtn">＋ Add a task</button></div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><div class="section-title">Year progress</div><div class="section-sub">Your three tracks plus language practice.</div><div id="yearProgress" class="bar-list"></div></div>
+    <div class="card"><div class="section-title">Upcoming deadlines</div><div class="section-sub">Assignments and project milestones.</div><div id="upcoming"></div></div>
+  </div>
+</section>
+
+<section class="page" id="page-daily">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Daily session log</div><div class="section-sub">Record actual minutes, not just planned time.</div>
+      <form id="sessionForm" class="form-grid">
+        <div><label>Track</label><select id="sessionTrack"><option>DSA / CP</option><option>Machine Learning</option><option>Open Source</option><option>Programming Language</option><option>College / Assignment</option><option>Project</option></select></div>
+        <div><label>Minutes</label><input id="sessionMinutes" type="number" min="1" max="600" value="60" required></div>
+        <div class="full"><label>What did you work on?</label><input id="sessionNote" placeholder="e.g. Binary search on answer / logistic regression"></div>
+        <div class="full"><button>Save study session</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">Selected day summary</div><div class="section-sub" id="dailyDateLabel"></div><div id="dailySummary"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">Session history</div><div class="section-sub">All logged sessions for the selected date.</div><div id="sessionHistory"></div></div>
+</section>
+
+<section class="page" id="page-dsa">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Log a solved problem</div><div class="section-sub">Track topic, difficulty and platform. Re-solves are useful; count unique problems separately.</div>
+      <form id="dsaForm" class="form-grid">
+        <div class="full"><label>Problem name</label><input id="dsaName" required placeholder="e.g. Longest Substring Without Repeating Characters"></div>
+        <div><label>Topic</label><select id="dsaTopic"><option>Arrays / Strings</option><option>Hashing</option><option>Binary Search</option><option>Two Pointers / Sliding Window</option><option>Recursion / Backtracking</option><option>Linked List</option><option>Stack / Queue</option><option>Trees</option><option>Graphs</option><option>Greedy</option><option>Dynamic Programming</option><option>Trie / Segment Tree</option><option>Math / Bit Manipulation</option><option>Other</option></select></div>
+        <div><label>Difficulty</label><select id="dsaDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div>
+        <div><label>Platform</label><select id="dsaPlatform"><option>LeetCode</option><option>Codeforces</option><option>CSES</option><option>CodeChef</option><option>Other</option></select></div>
+        <div><label>Link (optional)</label><input id="dsaLink" type="url" placeholder="https://..."></div>
+        <div class="full"><label>Key learning / mistake</label><input id="dsaLearning" placeholder="What pattern did you learn?"></div>
+        <div class="full"><button>Save problem</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">CP targets</div><div class="section-sub">Intermediate C++ → advanced problem solving.</div><div id="dsaStats"></div><div style="margin-top:12px"><span class="pill">Target: 300 unique problems</span> <span class="pill">Weekly: 5–7</span></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="row"><div><div class="section-title">Problem notebook</div><div class="section-sub">Filter by topic or revisit your mistakes.</div></div><input id="dsaSearch" style="max-width:220px" placeholder="Search problems..."></div><div id="dsaTable"></div></div>
+</section>
+
+<section class="page" id="page-ml">
+  <div class="grid two">
+    <div class="card"><div class="section-title">ML learning log</div><div class="section-sub">Log concepts, experiments and implementation time.</div>
+      <form id="mlForm" class="form-grid">
+        <div><label>Area</label><select id="mlArea"><option>Python / NumPy / Pandas</option><option>Maths / Statistics</option><option>Data preprocessing / EDA</option><option>Regression</option><option>Classification</option><option>Model evaluation</option><option>Clustering / PCA</option><option>Ensemble learning</option><option>Neural networks</option><option>PyTorch</option><option>CNN / Computer Vision</option><option>NLP / Transformers</option><option>Deployment / MLOps</option></select></div>
+        <div><label>Status</label><select id="mlStatus"><option>Learning</option><option>Practised</option><option>Revised</option></select></div>
+        <div class="full"><label>Concept / experiment</label><input id="mlNote" required placeholder="e.g. Compared logistic regression and random forest"></div>
+        <div class="full"><button>Save ML log</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">ML project milestones</div><div class="section-sub">Edit status as you complete each project.</div><div id="mlProjects"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">ML learning history</div><div id="mlTable"></div></div>
+</section>
+
+<section class="page" id="page-opensource">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Log contribution / PR</div><div class="section-sub">Track issues, reviews and merged pull requests.</div>
+      <form id="prForm" class="form-grid">
+        <div class="full"><label>Repository</label><input id="prRepo" required placeholder="owner/repository"></div>
+        <div><label>Contribution type</label><select id="prType"><option>Bug fix</option><option>Feature</option><option>Documentation</option><option>Tests</option><option>Code review</option><option>Issue investigation</option></select></div>
+        <div><label>Status</label><select id="prStatus"><option>Exploring</option><option>Issue selected</option><option>In progress</option><option>PR opened</option><option>Changes requested</option><option>Merged</option><option>Closed</option></select></div>
+        <div><label>PR / issue URL</label><input id="prUrl" type="url" placeholder="https://github.com/..."></div>
+        <div><label>PR number (optional)</label><input id="prNumber" placeholder="#123"></div>
+        <div class="full"><label>What changed?</label><input id="prNote" placeholder="Short summary"></div>
+        <div class="full"><button>Save contribution</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">Contribution pipeline</div><div class="section-sub">Keep work moving from issue to merged PR.</div><div id="prStats"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">Contribution log</div><div id="prTable"></div></div>
+</section>
+
+<section class="page" id="page-languages">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Language practice log</div><div class="section-sub">Keep C++ and Python strong; rotate additional languages instead of learning seven at once.</div>
+      <form id="langForm" class="form-grid">
+        <div><label>Language</label><select id="langName"><option>C++</option><option>Python</option><option>JavaScript</option><option>Java</option><option>SQL</option><option>TypeScript</option><option>Go</option><option>Rust</option></select></div>
+        <div><label>Minutes</label><input id="langMinutes" type="number" min="1" value="15"></div>
+        <div class="full"><label>Topic / exercise</label><input id="langTopic" required placeholder="e.g. TypeScript interfaces or SQL joins"></div>
+        <div class="full"><button>Save language session</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">Suggested rotation</div><div class="section-sub">A realistic sequence alongside your main tracks.</div><div class="task"><div class="task-main"><b>Jan–Mar</b><div class="task-meta">Python foundations + SQL basics; C++ remains your CP language.</div></div></div><div class="task"><div class="task-main"><b>Apr–Jun</b><div class="task-meta">JavaScript fundamentals + Java OOP.</div></div></div><div class="task"><div class="task-main"><b>Jul–Sep</b><div class="task-meta">TypeScript + practical web integration.</div></div></div><div class="task"><div class="task-main"><b>Oct–Dec</b><div class="task-meta">Choose Go or Rust for a focused introduction; don't rush both.</div></div></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">Language progress</div><div id="langStats"></div><div id="langTable" style="margin-top:12px"></div></div>
+</section>
+
+<section class="page" id="page-college">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Attendance register</div><div class="section-sub">Record each college day. Your attendance percentage is calculated from days marked present/absent.</div>
+      <form id="attendanceForm" class="form-grid">
+        <div><label>Date</label><input id="attDate" type="date" min="2027-01-01" max="2027-12-31"></div>
+        <div><label>Status</label><select id="attStatus"><option>Present</option><option>Absent</option><option>Holiday</option><option>Leave</option></select></div>
+        <div class="full"><label>Note (optional)</label><input id="attNote" placeholder="Classes / reason / notes"></div>
+        <div class="full"><button>Save attendance</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">Attendance overview</div><div class="section-sub">Only Present and Absent count in the percentage.</div><div id="attendanceStats"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">College timetable</div><div class="section-sub">Default weekdays; edit the schedule in Settings if your routine changes.</div><div id="collegeSchedule"></div></div>
+  <div class="card" style="margin-top:14px"><div class="section-title">Attendance history</div><div id="attendanceTable"></div></div>
+</section>
+
+<section class="page" id="page-tasks">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Add task or assignment</div><div class="section-sub">College deadlines should be visible beside your learning goals.</div>
+      <form id="taskForm" class="form-grid">
+        <div class="full"><label>Task title</label><input id="taskTitle" required placeholder="e.g. DBMS assignment 2"></div>
+        <div><label>Category</label><select id="taskCategory"><option>College assignment</option><option>Exam preparation</option><option>DSA</option><option>Machine Learning</option><option>Open Source</option><option>Personal</option><option>Other</option></select></div>
+        <div><label>Priority</label><select id="taskPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+        <div><label>Due date</label><input id="taskDue" type="date" min="2027-01-01" max="2027-12-31"></div>
+        <div><label>Estimated minutes</label><input id="taskEstimate" type="number" min="5" value="30"></div>
+        <div class="full"><label>Notes</label><input id="taskNotes" placeholder="What does done look like?"></div>
+        <div class="full"><button>Add task</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">Task overview</div><div class="section-sub">A clear view of what's open and what's done.</div><div id="taskStats"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="row"><div><div class="section-title">Task inbox</div><div class="section-sub">Mark tasks complete or remove obsolete items.</div></div><select id="taskFilter" style="max-width:150px"><option value="all">All tasks</option><option value="open">Open</option><option value="done">Completed</option></select></div><div id="taskList"></div></div>
+</section>
+
+<section class="page" id="page-projects">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Add a project or milestone</div><div class="section-sub">Track ML projects, portfolio work and college projects.</div>
+      <form id="projectForm" class="form-grid">
+        <div class="full"><label>Project / milestone</label><input id="projectName" required placeholder="e.g. Student Performance Prediction"></div>
+        <div><label>Track</label><select id="projectTrack"><option>Machine Learning</option><option>Open Source</option><option>College</option><option>Portfolio</option><option>Other</option></select></div>
+        <div><label>Deadline</label><input id="projectDue" type="date" min="2027-01-01" max="2027-12-31"></div>
+        <div><label>Status</label><select id="projectStatus"><option>Not started</option><option>In progress</option><option>Blocked</option><option>Completed</option></select></div>
+        <div><label>Link</label><input id="projectLink" type="url" placeholder="GitHub / demo URL"></div>
+        <div class="full"><label>Next action</label><input id="projectNext" placeholder="What is the next concrete step?"></div>
+        <div class="full"><button>Add project</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">Default 2027 milestones</div><div class="section-sub">Preloaded starter deadlines. Edit or complete them as you go.</div><div id="milestoneList"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">Project portfolio</div><div id="projectList"></div></div>
+</section>
+
+<section class="page" id="page-analytics">
+  <div class="grid stats">
+    <div class="card"><div class="stat-top">Total study time</div><div class="stat-value" id="anTime">0h</div><div class="stat-note">Across all logged sessions</div></div>
+    <div class="card"><div class="stat-top">Attendance</div><div class="stat-value" id="anAttendance">—</div><div class="stat-note">Present / counted days</div></div>
+    <div class="card"><div class="stat-top">Tasks completed</div><div class="stat-value" id="anTasks">0</div><div class="stat-note">Assignments and personal tasks</div></div>
+    <div class="card"><div class="stat-top">Active days</div><div class="stat-value" id="anDays">0</div><div class="stat-note">Days with at least one study log</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><div class="section-title">Study time by track</div><div class="section-sub">Based on your saved session logs.</div><div id="trackChart" class="bar-list"></div></div>
+    <div class="card"><div class="section-title">Monthly activity</div><div class="section-sub">Total logged study hours by month.</div><div id="monthChart" class="bar-list"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">Weekly review</div><div class="section-sub">Use this to plan the next week based on evidence.</div><textarea id="weeklyReview" rows="3" placeholder="Wins, blockers, what to change next week..."></textarea><div class="btn-row" style="margin-top:9px"><button id="saveReview">Save review</button><span class="small" id="reviewSaved"></span></div></div>
+</section>
+
+<section class="page" id="page-roadmap">
+  <div class="card"><div class="section-title">2027 learning roadmap</div><div class="section-sub">Monthly focus across all tracks. Mark milestones complete in Projects & deadlines.</div><div id="roadmapTable"></div></div>
+</section>
+
+<section class="page" id="page-settings">
+  <div class="grid two">
+    <div class="card"><div class="section-title">Your routine</div><div class="section-sub">Starting defaults from your answers.</div>
+      <form id="settingsForm" class="form-grid">
+        <div><label>Wake-up</label><input id="wakeSetting" type="time" value="06:00"></div>
+        <div><label>Sleep</label><input id="sleepSetting" type="time" value="23:00"></div>
+        <div><label>College starts</label><input id="collegeStart" type="time" value="09:00"></div>
+        <div><label>College ends</label><input id="collegeEnd" type="time" value="17:00"></div>
+        <div><label>Commute each way (minutes)</label><input id="commuteSetting" type="number" value="15" min="0"></div>
+        <div><label>Daily study target (minutes)</label><input id="targetSetting" type="number" value="180" min="30"></div>
+        <div class="full"><button>Save routine</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="section-title">Data backup</div><div class="section-sub">Your data is stored locally in this browser. Export backups regularly.</div><div class="btn-row"><button id="exportBtn">Export backup JSON</button><label class="secondary" style="padding:10px 14px;border-radius:10px;cursor:pointer;color:var(--text);border:1px solid var(--line)">Import backup<input id="importFile" type="file" accept=".json,application/json" style="display:none"></label></div><div style="margin-top:15px"><button class="danger" id="resetBtn">Reset all tracker data</button></div><p class="small">This app works offline after download. Browser storage is device/browser-specific; it does not automatically sync between your laptop and phone.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title">How to use the tracker</div><ul class="small" style="line-height:2"><li>Open Daily planner and log the minutes you actually studied.</li><li>Use DSA, ML and Open Source pages for detailed progress logs.</li><li>Add assignments with due dates; mark them complete when finished.</li><li>Record attendance each college day to calculate your percentage.</li><li>Review Analytics every Sunday and export a backup monthly.</li><li>For multi-device sync, this local version needs a backend or cloud database integration.</li></ul></div>
+</section>
+</main>
+</div>
+<div class="modal" id="taskModal"><div class="modal-box"><div class="row"><h3 style="margin:0">Quick task</h3><button class="ghost" id="closeModal">✕</button></div><form id="quickForm" class="form-grid" style="margin-top:15px"><div class="full"><label>Task</label><input id="quickTitle" required></div><div><label>Category</label><select id="quickCategory"><option>College assignment</option><option>DSA</option><option>Machine Learning</option><option>Open Source</option><option>Personal</option></select></div><div><label>Due date</label><input id="quickDue" type="date" min="2027-01-01" max="2027-12-31"></div><div class="full"><button>Add task</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='omm_2027_command_centre_v1';
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const roadmap=[
+['January','STL, complexity, sorting, binary search','Python, NumPy, Pandas, visualisation','Git/GitHub foundations','Data analysis notebook'],
+['February','Recursion, backtracking, hashing, prefix sums','Probability, statistics, preprocessing','Repository reading, docs, first issues','EDA project'],
+['March','Linked lists, stacks, queues, trees','Linear algebra, gradient descent, supervised ML','First code fixes and tests','Student Performance Prediction'],
+['April','BST, heaps, tree patterns','Linear and logistic regression','Bug fixes and unit tests','Regression mini-project'],
+['May','Graphs, BFS, DFS, cycle detection','KNN, trees, random forest, SVM','Small features and code contributions','Classification project'],
+['June','Greedy, topological sort, DSU','Evaluation, cross-validation, feature engineering','PR reviews and merged fixes','Customer Churn Prediction'],
+['July','DP basics, knapsack, LIS','Clustering, K-Means, DBSCAN, PCA','Medium issues','Clustering project'],
+['August','Shortest paths, advanced DP','Boosting, XGBoost, imbalanced data','Improve tests and code quality','Fraud / credit-risk project'],
+['September','Tries, segment trees, Fenwick trees','Neural networks, PyTorch','Medium-sized ML issues','Image classifier'],
+['October','Advanced DP, range queries, contests','CNNs, transfer learning','Own a larger issue/feature','Computer vision project'],
+['November','Mixed contests, interview practice','NLP, transformers, FastAPI, Docker','Substantial PR and documentation','Deploy ML API'],
+['December','Revision, timed practice, interview readiness','Capstone integration and deployment','Close PRs and polish portfolio','End-to-end deployed capstone']
+];
+const defaultProjects=[
+{name:'Student Performance Prediction',track:'Machine Learning',due:'2027-03-31',status:'Not started',next:'Choose dataset and define target'},
+{name:'Customer Churn Prediction',track:'Machine Learning',due:'2027-06-30',status:'Not started',next:'Find dataset and define evaluation metrics'},
+{name:'Fraud / Credit-Risk Prediction',track:'Machine Learning',due:'2027-08-31',status:'Not started',next:'Compare baseline models'},
+{name:'PyTorch Image Classifier',track:'Machine Learning',due:'2027-09-30',status:'Not started',next:'Choose dataset and build training loop'},
+{name:'Computer Vision Project',track:'Machine Learning',due:'2027-10-31',status:'Not started',next:'Try transfer learning'},
+{name:'Deployed ML API',track:'Machine Learning',due:'2027-11-30',status:'Not started',next:'Wrap model in FastAPI'},
+{name:'2027 ML Capstone',track:'Portfolio',due:'2027-12-31',status:'Not started',next:'Select real-world problem'}
+];
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function fresh(){return {sessions:[],dsa:[],ml:[],prs:[],languages:[],attendance:[],tasks:[],projects:defaultProjects.map(x=>({...x,id:uid()})),reviews:{},settings:{wake:'06:00',sleep:'23:00',collegeStart:'09:00',collegeEnd:'17:00',commute:15,target:180}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function dateVal(){return document.getElementById('selectedDate').value||'2027-01-01'}
+function today2027(){let d=new Date();let s=d.toISOString().slice(0,10);return s>='2027-01-01'&&s<='2027-12-31'?s:'2027-01-01'}
+function fmtDate(s){if(!s)return 'No date';return new Date(s+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2300)}
+const pageInfo={dashboard:['Good morning, Omm.','One focused day at a time.'],daily:['Daily planner','Log what you actually did.'],dsa:['DSA & Competitive Programming','C++ problem-solving notebook.'],ml:['Machine Learning','Learn, experiment, evaluate and build.'],opensource:['Open Source','Move contributions from issues to merged PRs.'],languages:['Programming languages','Rotate deliberately; avoid learning everything at once.'],college:['College & attendance','Your 9 AM–5 PM academic schedule.'],tasks:['Tasks & assignments','Deadlines, priorities and next actions.'],projects:['Projects & deadlines','Turn learning into portfolio evidence.'],analytics:['Analytics & reviews','Measure consistency and make adjustments.'],roadmap:['2027 roadmap','Twelve months, four phases, one consistent system.'],settings:['Settings & backup','Keep your routine and data under control.']};
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('pageTitle').textContent=pageInfo[p][0];document.getElementById('pageSub').textContent=pageInfo[p][1];document.getElementById('sidebar').classList.remove('open');renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('selectedDate').value=today2027();
+document.getElementById('todayBtn').onclick=()=>{document.getElementById('selectedDate').value=today2027();renderAll()};
+document.getElementById('selectedDate').onchange=renderAll;
+function addForm(id,fn){document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();fn();e.target.reset();save();toast('Saved successfully')})}
+addForm('sessionForm',()=>data.sessions.push({id:uid(),date:dateVal(),track:sessionTrack.value,minutes:+sessionMinutes.value,note:sessionNote.value}));
+addForm('dsaForm',()=>data.dsa.push({id:uid(),date:dateVal(),name:dsaName.value,topic:dsaTopic.value,difficulty:dsaDifficulty.value,platform:dsaPlatform.value,link:dsaLink.value,learning:dsaLearning.value}));
+addForm('mlForm',()=>data.ml.push({id:uid(),date:dateVal(),area:mlArea.value,status:mlStatus.value,note:mlNote.value}));
+addForm('prForm',()=>data.prs.push({id:uid(),date:dateVal(),repo:prRepo.value,type:prType.value,status:prStatus.value,url:prUrl.value,number:prNumber.value,note:prNote.value}));
+addForm('langForm',()=>data.languages.push({id:uid(),date:dateVal(),name:langName.value,minutes:+langMinutes.value,topic:langTopic.value}));
+addForm('attendanceForm',()=>{let d=attDate.value||dateVal();data.attendance=data.attendance.filter(x=>x.date!==d);data.attendance.push({id:uid(),date:d,status:attStatus.value,note:attNote.value})});
+addForm('taskForm',()=>data.tasks.push({id:uid(),title:taskTitle.value,category:taskCategory.value,priority:taskPriority.value,due:taskDue.value,estimate:+taskEstimate.value,notes:taskNotes.value,done:false}));
+addForm('projectForm',()=>data.projects.push({id:uid(),name:projectName.value,track:projectTrack.value,due:projectDue.value,status:projectStatus.value,link:projectLink.value,next:projectNext.value}));
+function del(type,id){if(!confirm('Delete this record?'))return;data[type]=data[type].filter(x=>x.id!==id);save()}
+function statusProject(id,v){let p=data.projects.find(x=>x.id===id);if(p){p.status=v;save()}}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t){t.done=!t.done;save()}}
+function renderAll(){renderDashboard();renderDaily();renderDsa();renderMl();renderPr();renderLang();renderCollege();renderTasks();renderProjects();renderAnalytics();renderRoadmap();syncSettings()}
+function renderDashboard(){
+ let n=data.dsa.length, m=data.projects.filter(p=>p.track==='Machine Learning'&&p.status==='Completed').length, pr=data.prs.filter(p=>p.status==='Merged').length;
+ let mins=data.sessions.filter(s=>s.date===dateVal()).reduce((a,s)=>a+s.minutes,0);
+ dashDsa.textContent=n;dashMl.textContent=m+'/5';dashPr.textContent=pr;dashTime.textContent=mins>=60?Math.floor(mins/60)+'h '+mins%60+'m':mins+'m';
+ dsaBar.style.width=Math.min(100,n/300*100)+'%';mlBar.style.width=Math.min(100,m/5*100)+'%';prBar.style.width=Math.min(100,pr/15*100)+'%';timeBar.style.width=Math.min(100,mins/data.settings.target*100)+'%';
+ scheduleDate.textContent=fmtDate(dateVal());
+ const sch=[['06:00–07:00','DSA / Competitive Programming','C++ · 60 minutes'],['07:00–08:45','Breakfast, get ready & commute','Leave around 08:45 for 09:00 classes'],['09:00–17:00','College classes','Attendance and academic work'],['17:00–17:15','Commute home','15 minutes'],['17:15–18:15','Rest, food and reset','Protect recovery time'],['18:15–19:15','Machine Learning','Theory + hands-on coding · 60 minutes'],['19:15–19:30','Short break','Refresh'],['19:30–20:15','Open Source','Issues, code, tests or PR · 45 minutes'],['20:15–20:30','Programming language rotation','15 minutes of focused practice'],['20:30 onward','Dinner / personal time / wind down','Sleep target: 23:00']];
+ scheduleList.innerHTML=sch.map((x,i)=>`<div class="session"><div class="time">${x[0]}</div><div><div class="session-name">${x[1]}</div><div class="session-desc">${x[2]}</div></div>${i===0||i===5||i===7||i===8?'<span class="pill">Study</span>':''}</div>`).join('');
+ let ts=data.tasks.filter(t=>!t.done&&(!t.due||t.due<=dateVal())).slice(0,5);
+ todayTasks.innerHTML=ts.length?ts.map(t=>`<div class="task"><input type="checkbox" onchange="toggleTask('${t.id}')"><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(t.category)} · ${t.due?fmtDate(t.due):'No deadline'}</div></div><span class="pill ${t.priority==='High'?'due':''}">${t.priority}</span></div>`).join(''):'<div class="empty">No urgent tasks. Add a task or focus on your planned sessions.</div>';
+ let tracks=[['DSA / CP',data.sessions.filter(s=>s.track==='DSA / CP').reduce((a,s)=>a+s.minutes,0),'#6ea8fe'],['Machine Learning',data.sessions.filter(s=>s.track==='Machine Learning').reduce((a,s)=>a+s.minutes,0),'#55d6a3'],['Open Source',data.sessions.filter(s=>s.track==='Open Source').reduce((a,s)=>a+s.minutes,0),'#f6bd60'],['Languages',data.languages.reduce((a,s)=>a+s.minutes,0),'#b69cff']];
+ yearProgress.innerHTML=tracks.map(x=>`<div class="bar-line"><span>${x[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,x[1]/(365*60)*100)}%;background:${x[2]}"></div></div><b>${Math.round(x[1]/60)}h</b></div>`).join('');
+ let up=[...data.tasks.filter(t=>!t.done&&t.due),...data.projects.filter(p=>p.status!=='Completed'&&p.due).map(p=>({title:p.name,due:p.due,category:p.track}))].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+ upcoming.innerHTML=up.length?up.map(t=>`<div class="task"><div class="task-main"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(t.category)}</div></div><span class="pill ${t.due<dateVal()?'due':''}">${fmtDate(t.due)}</span></div>`).join(''):'<div class="empty">No upcoming deadlines.</div>';
+}
+function renderDaily(){let d=dateVal(),ss=data.sessions.filter(s=>s.date===d),total=ss.reduce((a,s)=>a+s.minutes,0);dailyDateLabel.textContent=fmtDate(d);dailySummary.innerHTML=`<div class="stat-value">${total} / ${data.settings.target} min</div><div class="progress"><i style="width:${Math.min(100,total/data.settings.target*100)}%"></i></div><p class="small">${ss.length} sessions logged · ${Math.max(0,data.settings.target-total)} minutes remaining to target.</p>`;sessionHistory.innerHTML=ss.length?`<div class="table-wrap"><table><tr><th>Track</th><th>Minutes</th><th>Notes</th><th></th></tr>${ss.map(s=>`<tr><td>${esc(s.track)}</td><td>${s.minutes}</td><td>${esc(s.note)}</td><td><button class="ghost" onclick="del('sessions','${s.id}')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No sessions logged for this date yet.</div>'}
+function renderDsa(){let q=(dsaSearch.value||'').toLowerCase(),arr=data.dsa.filter(x=>(x.name+' '+x.topic).toLowerCase().includes(q));let easy=data.dsa.filter(x=>x.difficulty==='Easy').length,med=data.dsa.filter(x=>x.difficulty==='Medium').length,hard=data.dsa.filter(x=>x.difficulty==='Hard').length;dsaStats.innerHTML=`<div class="stat-value">${data.dsa.length} <span class="small">/ 300 problems</span></div><div class="progress"><i style="width:${Math.min(100,data.dsa.length/300*100)}%"></i></div><p class="small">Easy ${easy} · Medium ${med} · Hard ${hard}</p>`;dsaTable.innerHTML=arr.length?`<div class="table-wrap"><table><tr><th>Problem</th><th>Topic</th><th>Level</th><th>Platform</th><th>Date</th><th></th></tr>${arr.slice().reverse().map(x=>`<tr><td>${x.link?`<a style="color:var(--blue)" href="${esc(x.link)}" target="_blank">${esc(x.name)}</a>`:esc(x.name)}<div class="small">${esc(x.learning)}</div></td><td>${esc(x.topic)}</td><td>${x.difficulty}</td><td>${x.platform}</td><td>${fmtDate(x.date)}</td><td><button class="ghost" onclick="del('dsa','${x.id}')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No problems logged. Your next solved problem goes here.</div>'}
+dsaSearch.oninput=renderDsa;
+function renderMl(){mlProjects.innerHTML=data.projects.filter(p=>p.track==='Machine Learning').map(p=>`<div class="task"><div class="task-main"><b>${esc(p.name)}</b><div class="task-meta">${fmtDate(p.due)} · ${p.status}</div></div><select style="width:125px" onchange="statusProject('${p.id}',this.value)"><option ${p.status==='Not started'?'selected':''}>Not started</option><option ${p.status==='In progress'?'selected':''}>In progress</option><option ${p.status==='Blocked'?'selected':''}>Blocked</option><option ${p.status==='Completed'?'selected':''}>Completed</option></select></div>`).join('')||'<div class="empty">Add ML projects in Projects & deadlines.</div>';mlTable.innerHTML=data.ml.length?`<div class="table-wrap"><table><tr><th>Date</th><th>Area</th><th>Concept / experiment</th><th>Status</th><th></th></tr>${data.ml.slice().reverse().map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.area)}</td><td>${esc(x.note)}</td><td>${x.status}</td><td><button class="ghost" onclick="del('ml','${x.id}')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No ML learning logs yet.</div>'}
+function renderPr(){let merged=data.prs.filter(p=>p.status==='Merged').length,opened=data.prs.filter(p=>p.status==='PR opened'||p.status==='Changes requested').length,active=data.prs.filter(p=>['Exploring','Issue selected','In progress'].includes(p.status)).length;prStats.innerHTML=`<div class="grid three"><div><div class="stat-value green">${merged}</div><div class="small">Merged</div></div><div><div class="stat-value blue">${opened}</div><div class="small">Open / review</div></div><div><div class="stat-value amber">${active}</div><div class="small">In pipeline</div></div></div><div class="progress"><i style="width:${Math.min(100,merged/15*100)}%;background:var(--amber)"></i></div><p class="small">Target: 15 merged PRs by December.</p>`;prTable.innerHTML=data.prs.length?`<div class="table-wrap"><table><tr><th>Repository</th><th>Type</th><th>Status</th><th>Link</th><th>Date</th><th></th></tr>${data.prs.slice().reverse().map(x=>`<tr><td>${esc(x.repo)}<div class="small">${esc(x.number)} ${esc(x.note)}</div></td><td>${x.type}</td><td>${x.status}</td><td>${x.url?`<a href="${esc(x.url)}" target="_blank" style="color:var(--blue)">Open ↗</a>`:'—'}</td><td>${fmtDate(x.date)}</td><td><button class="ghost" onclick="del('prs','${x.id}')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No contributions logged. Start by exploring a repository and recording an issue.</div>'}
+function renderLang(){let names=['C++','Python','JavaScript','Java','SQL','TypeScript','Go','Rust'];langStats.innerHTML=names.map(n=>{let mins=data.languages.filter(x=>x.name===n).reduce((a,x)=>a+x.minutes,0);return `<div class="bar-line"><span>${n}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,mins/600*100)}%;background:var(--purple)"></div></div><b>${Math.round(mins/60*10)/10}h</b></div>`}).join('');langTable.innerHTML=data.languages.length?`<div class="table-wrap"><table><tr><th>Date</th><th>Language</th><th>Minutes</th><th>Topic</th><th></th></tr>${data.languages.slice().reverse().map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${x.name}</td><td>${x.minutes}</td><td>${esc(x.topic)}</td><td><button class="ghost" onclick="del('languages','${x.id}')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No language practice logged yet.</div>'}
+function renderCollege(){let a=data.attendance.filter(x=>['Present','Absent'].includes(x.status)),p=a.filter(x=>x.status==='Present').length,percent=a.length?Math.round(p/a.length*100):0;attendanceStats.innerHTML=`<div class="stat-value">${a.length?percent+'%':'—'}</div><div class="progress"><i style="width:${percent}% ;background:var(--green)"></i></div><p class="small">${p} present · ${a.length-p} absent · ${data.attendance.length-a.length} holiday/leave records.</p>`;collegeSchedule.innerHTML=`<div class="session"><div class="time">08:45–09:00</div><div><b>Commute to college</b><div class="session-desc">15 minutes</div></div></div><div class="session"><div class="time">09:00–17:00</div><div><b>College classes</b><div class="session-desc">Mark attendance for each college day.</div></div></div><div class="session"><div class="time">17:00–17:15</div><div><b>Commute home</b><div class="session-desc">15 minutes</div></div></div>`;attendanceTable.innerHTML=data.attendance.length?`<div class="table-wrap"><table><tr><th>Date</th><th>Status</th><th>Note</th><th></th></tr>${data.attendance.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${x.status}</td><td>${esc(x.note)}</td><td><button class="ghost" onclick="del('attendance','${x.id}')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No attendance recorded yet.</div>';attDate.value=dateVal()}
+function renderTasks(){let f=taskFilter.value,arr=data.tasks.filter(t=>f==='all'||(f==='open'?!t.done:t.done));let done=data.tasks.filter(t=>t.done).length;taskStats.innerHTML=`<div class="stat-value">${done}/${data.tasks.length}</div><div class="progress"><i style="width:${data.tasks.length?done/data.tasks.length*100:0}%;background:var(--green)"></i></div><p class="small">${data.tasks.length-done} open · ${data.tasks.filter(t=>!t.done&&t.due&&t.due<dateVal()).length} overdue as of selected date.</p>`;taskList.innerHTML=arr.length?arr.slice().sort((a,b)=>(a.done-b.done)||((a.due||'9999').localeCompare(b.due||'9999'))).map(t=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="task-main"><div class="task-title ${t.done?'done-text':''}">${esc(t.title)}</div><div class="task-meta">${esc(t.category)} · ${t.due?fmtDate(t.due):'No deadline'} · ${t.estimate||0} min · ${esc(t.notes)}</div></div><span class="pill ${t.priority==='High'?'due':''}">${t.priority}</span><button class="ghost" onclick="del('tasks','${t.id}')">Delete</button></div>`).join(''):'<div class="empty">No tasks in this view.</div>'}
+taskFilter.onchange=renderTasks;
+function renderProjects(){milestoneList.innerHTML=data.projects.filter(p=>p.track==='Machine Learning').slice(0,7).map(p=>`<div class="task"><div class="task-main"><b>${esc(p.name)}</b><div class="task-meta">${fmtDate(p.due)}</div></div><span class="pill ${p.status==='Completed'?'done':''}">${p.status}</span></div>`).join('');projectList.innerHTML=data.projects.length?`<div class="table-wrap"><table><tr><th>Project</th><th>Track</th><th>Deadline</th><th>Status</th><th>Next action</th><th>Link</th><th></th></tr>${data.projects.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${p.track}</td><td>${fmtDate(p.due)}</td><td><select style="min-width:120px" onchange="statusProject('${p.id}',this.value)"><option ${p.status==='Not started'?'selected':''}>Not started</option><option ${p.status==='In progress'?'selected':''}>In progress</option><option ${p.status==='Blocked'?'selected':''}>Blocked</option><option ${p.status==='Completed'?'selected':''}>Completed</option></select></td><td>${esc(p.next)}</td><td>${p.link?`<a href="${esc(p.link)}" target="_blank" style="color:var(--blue)">Open ↗</a>`:'—'}</td><td><button class="ghost" onclick="del('projects','${p.id}')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No projects yet.</div>'}
+function renderAnalytics(){let total=data.sessions.reduce((a,s)=>a+s.minutes,0),att=data.attendance.filter(x=>['Present','Absent'].includes(x.status)),present=att.filter(x=>x.status==='Present').length,days=new Set(data.sessions.map(s=>s.date)).size;anTime.textContent=(total/60).toFixed(1)+'h';anAttendance.textContent=att.length?Math.round(present/att.length*100)+'%':'—';anTasks.textContent=data.tasks.filter(t=>t.done).length;anDays.textContent=days;let names=['DSA / CP','Machine Learning','Open Source','Programming Language','College / Assignment','Project'];let vals=names.map(n=>data.sessions.filter(s=>s.track===n).reduce((a,s)=>a+s.minutes,0));let max=Math.max(60,...vals);trackChart.innerHTML=names.map((n,i)=>`<div class="bar-line"><span>${n}</span><div class="bar-track"><div class="bar-fill" style="width:${vals[i]/max*100}%"></div></div><b>${(vals[i]/60).toFixed(1)}h</b></div>`).join('');let mv=months.map((m,i)=>data.sessions.filter(s=>+s.date.slice(5,7)===i+1).reduce((a,s)=>a+s.minutes,0));let mm=Math.max(60,...mv);monthChart.innerHTML=months.map((m,i)=>`<div class="bar-line"><span>${m.slice(0,3)}</span><div class="bar-track"><div class="bar-fill" style="width:${mv[i]/mm*100}%;background:var(--blue)"></div></div><b>${(mv[i]/60).toFixed(1)}h</b></div>`).join('');let wk=data.reviews[dateVal().slice(0,7)+'-weekly']||'';weeklyReview.value=wk}
+function renderRoadmap(){roadmapTable.innerHTML=`<div class="table-wrap"><table><tr><th>Month</th><th>DSA / CP</th><th>Machine Learning</th><th>Open Source</th><th>Deliverable</th></tr>${roadmap.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table></div>`}
+function syncSettings(){wakeSetting.value=data.settings.wake; sleepSetting.value=data.settings.sleep;collegeStart.value=data.settings.collegeStart;collegeEnd.value=data.settings.collegeEnd;commuteSetting.value=data.settings.commute;targetSetting.value=data.settings.target}
+document.getElementById('settingsForm').onsubmit=e=>{e.preventDefault();data.settings={wake:wakeSetting.value,sleep:sleepSetting.value,collegeStart:collegeStart.value,collegeEnd:collegeEnd.value,commute:+commuteSetting.value,target:+targetSetting.value};save();toast('Routine updated')};
+document.getElementById('saveReview').onclick=()=>{data.reviews[dateVal().slice(0,7)+'-weekly']=weeklyReview.value;localStorage.setItem(KEY,JSON.stringify(data));reviewSaved.textContent='Review saved';toast('Review saved')};
+document.getElementById('quickTaskBtn').onclick=()=>taskModal.classList.add('open');closeModal.onclick=()=>taskModal.classList.remove('open');taskModal.onclick=e=>{if(e.target===taskModal)taskModal.classList.remove('open')};
+quickForm.onsubmit=e=>{e.preventDefault();data.tasks.push({id:uid(),title:quickTitle.value,category:quickCategory.value,priority:'Medium',due:quickDue.value,estimate:30,notes:'',done:false});taskModal.classList.remove('open');quickForm.reset();save();toast('Task added')};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='omm-2027-command-centre-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.sessions||!x.tasks||!x.settings)throw Error('Invalid backup');data=x;save();toast('Backup imported')}catch(err){alert('Could not import this backup file.')}e.target.value=''};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('This permanently clears all tracker data in this browser. Export a backup first. Continue?')){data=fresh();save();toast('Tracker reset')}};
+renderAll();
+</script>
+</body>
+</html>
